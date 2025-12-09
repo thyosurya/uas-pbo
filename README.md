@@ -1,61 +1,375 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Manajemen Prestasi Mahasiswa
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Tugas Ujian Akhir Matakuliah Pemrograman Berorientasi Objek
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Anggota Tim
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| No | Nama | NIM |
+|---|---|---|
+| 1 | Moh. Radithyo Surya | 531424113 |
+| 2 | Firmansyah N Salilama | 531424106 |
+| 3 | Tiara Novi Utari | 531424099 |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Deskripsi Proyek
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Sistem manajemen prestasi mahasiswa berbasis web yang dirancang untuk memudahkan administrator mengelola data prestasi mahasiswa secara efisien. Aplikasi ini dibangun menggunakan prinsip-prinsip Pemrograman Berorientasi Objek (OOP) dan teknologi modern web development.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Fitur Utama
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Dashboard admin dengan tampilan ringkas data prestasi dan mahasiswa
+- Manajemen prestasi: tambah, edit, dan hapus data prestasi
+- Unggah foto bukti prestasi dengan preview dan validasi
+- Kategori tingkat: Lokal, Universitas, Nasional, Internasional
+- Manajemen mahasiswa dan data terdaftar
+- Laporan prestasi dengan filter dan sorting
+- Sistem autentikasi untuk admin dan mahasiswa
+- Antarmuka responsif untuk berbagai ukuran perangkat
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Teknologi yang Digunakan
 
-### Premium Partners
+### Backend
+- Laravel 12: Framework PHP modern untuk backend
+- SQLite/MySQL: Database management system
+- PHP 8.2+: Bahasa pemrograman server-side
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Frontend
+- Blade Template: Template engine dari Laravel
+- HTML5 dan CSS3: Markup dan styling
+- JavaScript ES6+: Interaktivitas dinamis
+- Tailwind CSS dan Custom CSS: Styling responsif
+- Vite: Build tool untuk aset frontend
 
-## Contributing
+### Development Tools
+- Composer: Package manager untuk PHP
+- npm/Node.js: Package manager untuk JavaScript
+- Git: Version control system
+- PHPUnit: Framework testing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Struktur Proyek
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```
+pbo/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── AdminPrestasiController.php
+│   │       ├── AdminMahasiswaController.php
+│   │       └── ...
+│   └── Models/
+│       ├── Prestasi.php
+│       ├── Mahasiswa.php
+│       ├── Admin.php
+│       └── User.php
+├── database/
+│   ├── migrations/
+│   │   ├── 2025_10_26_115754_mahasiswa.php
+│   │   ├── 2025_10_26_115800_prestasi.php
+│   │   ├── 2025_11_23_000001_add_foto_and_lokal_to_prestasi.php
+│   │   └── ...
+│   └── seeders/
+│       ├── AdminSeeder.php
+│       ├── MahasiswaSeeder.php
+│       └── PrestasiSeeder.php
+├── resources/
+│   └── views/
+│       ├── admin/
+│       │   ├── dashboard.blade.php
+│       │   ├── prestasi.blade.php
+│       │   ├── mahasiswa.blade.php
+│       │   └── laporan.blade.php
+│       ├── auth/
+│       └── welcome.blade.php
+├── routes/
+│   ├── web.php
+│   └── console.php
+├── public/
+│   ├── images/
+│   │   ├── prestasi/
+│   │   └── logo.png
+│   └── index.php
+├── composer.json
+├── package.json
+├── .env.example
+└── README.md
+```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Cara Menjalankan
 
-## License
+### Prasyarat
+- PHP 8.2 atau lebih tinggi
+- Composer
+- Node.js dan npm
+- SQLite atau MySQL
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Langkah Instalasi
+
+1. Clone Repository
+   ```bash
+   git clone <repository-url>
+   cd pbo
+   ```
+
+2. Install Dependencies
+   ```bash
+   # Install PHP dependencies
+   composer install
+   
+   # Install Node dependencies
+   npm install
+   ```
+
+3. Konfigurasi Environment
+   ```bash
+   # Copy file environment
+   cp .env.example .env
+   
+   # Generate application key
+   php artisan key:generate
+   ```
+
+4. Setup Database
+   ```bash
+   # Jalankan migrasi database
+   php artisan migrate
+   
+   # Seed database dengan data dummy (opsional)
+   php artisan migrate:fresh --seed
+   ```
+
+5. Build Assets Frontend
+   ```bash
+   # Development mode
+   npm run dev
+   
+   # Production build
+   npm run build
+   ```
+
+6. Jalankan Aplikasi
+   ```bash
+   # Start Laravel development server
+   php artisan serve
+   
+   # Aplikasi dapat diakses di http://localhost:8000
+   ```
+
+---
+
+## Database Schema
+
+### Tabel mahasiswas
+```sql
+CREATE TABLE mahasiswas (
+    nim VARCHAR(15) PRIMARY KEY,
+    nama VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE,
+    alamat TEXT,
+    no_hp VARCHAR(15),
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+```
+
+### Tabel prestasi
+```sql
+CREATE TABLE prestasi (
+    id_prestasi BIGINT PRIMARY KEY AUTO_INCREMENT,
+    nim VARCHAR(15) NOT NULL,
+    nama_lomba VARCHAR(100) NOT NULL,
+    tingkat ENUM('Lokal', 'Universitas', 'Nasional', 'Internasional'),
+    tahun YEAR NOT NULL,
+    kategori VARCHAR(100),
+    juara VARCHAR(50),
+    keterangan TEXT,
+    file_bukti VARCHAR(255),
+    foto VARCHAR(255),
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP,
+    FOREIGN KEY (nim) REFERENCES mahasiswas(nim)
+);
+```
+
+### Tabel admins
+```sql
+CREATE TABLE admins (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    nama VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+```
+
+---
+
+## Autentikasi
+
+### Kredensial Admin Default
+- Email: admin@example.com
+- Password: password (dari seeder default)
+
+### Fitur Keamanan
+- Password hashing menggunakan bcrypt
+- Proteksi CSRF pada setiap form
+- Manajemen session
+- Middleware authentication untuk routes yang dilindungi
+
+---
+
+## Fitur Aplikasi
+
+### Dashboard
+- Tampilan ringkas jumlah mahasiswa, prestasi, dan laporan
+- Statistik prestasi berdasarkan tingkat kompetisi
+- Akses cepat ke halaman manajemen
+
+### Manajemen Prestasi
+- Tambah prestasi: Form modal dengan input NIM, nama lomba, tingkat, tahun, kategori, deskripsi
+- Upload foto: Preview gambar sebelum submit, validasi format dan ukuran (maksimal 2MB)
+- Edit prestasi: Ubah data prestasi dan foto
+- Hapus prestasi: Delete dengan konfirmasi
+- Filter dan pencarian: Cari prestasi berdasarkan nama
+
+### Manajemen Mahasiswa
+- Daftar semua mahasiswa yang terdaftar
+- Tambah, edit, hapus data mahasiswa
+- Lihat detail prestasi per mahasiswa
+
+### Laporan
+- Laporan prestasi dengan filter berdasarkan:
+  - Tingkat kompetisi (Lokal, Universitas, Nasional, Internasional)
+  - Tahun penyelenggaraan
+  - Kategori lomba
+- Export laporan ke PDF/Excel
+
+---
+
+## Prinsip Pemrograman Berorientasi Objek yang Diterapkan
+
+### Encapsulation
+- Properties model dengan visibility modifiers
+- Fillable attributes di Eloquent Models
+
+### Inheritance
+- Model mewarisi dari Eloquent Model
+- Controller mewarisi dari base Controller
+- Middleware hierarchy
+
+### Polymorphism
+- Relationship polymorphic (HasMany, BelongsTo)
+- Request validation rules yang bervariasi
+
+### Abstraction
+- Interface-based approach pada Authentication
+- Repository pattern dalam data access
+- Service layer untuk business logic
+
+### Single Responsibility Principle
+- Model: menangani data dan relationship
+- Controller: menangani request dan response
+- Service: menangani business logic
+
+### Dependency Injection
+- Constructor injection di Controller
+- Service container di Laravel
+
+---
+
+## Testing
+
+```bash
+# Jalankan unit tests
+php artisan test
+
+# Jalankan test spesifik
+php artisan test tests/Feature/PrestasiTest.php
+
+# Jalankan dengan coverage report
+php artisan test --coverage
+```
+
+---
+
+## API Endpoints
+
+```
+POST   /admin/login              Login admin
+GET    /admin/dashboard          Dashboard utama
+GET    /admin/prestasi           Daftar prestasi
+POST   /admin/prestasi           Tambah prestasi baru
+PUT    /admin/prestasi/{id}      Update prestasi
+DELETE /admin/prestasi/{id}      Hapus prestasi
+GET    /admin/mahasiswa          Daftar mahasiswa
+POST   /admin/mahasiswa          Tambah mahasiswa baru
+PUT    /admin/mahasiswa/{nim}    Update data mahasiswa
+DELETE /admin/mahasiswa/{nim}    Hapus data mahasiswa
+GET    /admin/laporan            Tampil laporan prestasi
+```
+
+---
+
+## Troubleshooting
+
+### Upload foto tidak berfungsi
+Solusi:
+- Pastikan folder public/images/prestasi/ memiliki write permission
+- Periksa ukuran file (maksimal 2MB)
+- Format file harus JPG, PNG, atau GIF
+
+### Database migration error pada SQLite
+Solusi:
+- Gunakan SQLite 3.8.0 atau lebih tinggi
+- Alternatif: gunakan MySQL untuk production environment
+
+### npm run dev error
+Solusi:
+```bash
+# Clear cache dan reinstall dependencies
+rm -rf node_modules package-lock.json
+npm install
+npm run dev
+```
+
+---
+
+## Kontak Pengembang
+
+Untuk pertanyaan atau support terkait proyek:
+- Moh. Radithyo Surya - radithyo@example.com
+- Firmansyah N Salilama - firmansyah@example.com
+- Tiara Novi Utari - tiara@example.com
+
+---
+
+## Lisensi
+
+Proyek ini merupakan tugas ujian akhir matakuliah Pemrograman Berorientasi Objek dan tidak memiliki lisensi komersial.
+
+---
+
+## Timeline Pengembangan
+
+| Fase | Periode | Keterangan |
+|---|---|---|
+| Planning dan Design | Oktober 2025 | Analisis kebutuhan dan desain database |
+| Development Fase 1 | Oktober-November 2025 | Setup proyek dan implementasi fitur dasar |
+| Development Fase 2 | November-Desember 2025 | Implementasi fitur upload foto dan kategori Lokal |
+| Testing dan Refinement | Desember 2025 | Testing dan perbaikan bug |
+| Final Submission | Desember 2025 | Submission tugas ujian akhir |
+
+---
+
+Dibuat untuk memenuhi tugas ujian akhir matakuliah Pemrograman Berorientasi Objek
+
+Terakhir diperbarui: Desember 2025
